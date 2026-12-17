@@ -4,8 +4,46 @@ allow-lan: true
 mode: rule
 log-level: info
 proxies:
-- name: 🇮🇳 印度 (India) 01 - xiaohe
-  server: 178.212.35.198
+- name: 🇮🇳 印度 (India) 01 - Mark
+  server: 155.117.141.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇮🇳 印度 (India) 02 - Mark
+  server: 172.105.39.124
+  port: 7002
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: RexnBgU7EV5ADxG
+- name: 🇮🇳 印度 (India) 03 - Mark
+  server: 155.117.141.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇮🇳 印度 (India) 04 - Mark
+  server: 155.117.141.7
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+- name: 🇮🇳 印度 (India) 05 - Mark
+  server: in.smrtai.top
   port: 443
   udp: true
   type: vless
@@ -15,49 +53,52 @@ proxies:
     public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
     short-id: 6bdc8320
   servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇮🇳 印度 (India) 02 - xiaohe
-  server: 194.61.31.126
-  port: 2053
+  client-fingerprint: chrome
+- name: 🇮🇳 印度 (India) 06 - Mark
+  server: 13.140.56.100
+  port: 14430
   udp: true
   type: vless
-  uuid: 1d4e18bd-1f26-4915-b35a-7ace4826e76a
-  tls: true
-  reality-opts:
-    public-key: PuAGLfJy6cu1TNoHuKIKSxPetCbZI41fc8hQDjWPIAU
-    short-id: 9980e0609b0d3891
-  servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇮🇳 印度 (India) 03 - xiaohe
-  server: 13.140.253.35
-  port: 443
-  udp: true
-  type: vless
-  uuid: f1a7e2c8-b140-50d1-8acf-e62090f96599
-  tls: true
-  servername: xray-bprkdwje-clever-comet-4.cloady.io
-  skip-cert-verify: false
-  client-fingerprint: chrome
+  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
   network: ws
   ws-opts:
-    path: /27dbf143acdd7bca
+    path: /vless
     headers:
-      Host: xray-bprkdwje-clever-comet-4.cloady.io
+      Host: 13.140.56.100
+- name: 🇮🇳 印度 (India) 07 - Mark
+  server: 152.67.8.205
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
-  - 🇮🇳 印度 (India) 01 - xiaohe
-  - 🇮🇳 印度 (India) 02 - xiaohe
-  - 🇮🇳 印度 (India) 03 - xiaohe
+  - 🇮🇳 印度 (India) 01 - Mark
+  - 🇮🇳 印度 (India) 02 - Mark
+  - 🇮🇳 印度 (India) 03 - Mark
+  - 🇮🇳 印度 (India) 04 - Mark
+  - 🇮🇳 印度 (India) 05 - Mark
+  - 🇮🇳 印度 (India) 06 - Mark
+  - 🇮🇳 印度 (India) 07 - Mark
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   proxies:
-  - 🇮🇳 印度 (India) 01 - xiaohe
-  - 🇮🇳 印度 (India) 02 - xiaohe
-  - 🇮🇳 印度 (India) 03 - xiaohe
+  - 🇮🇳 印度 (India) 01 - Mark
+  - 🇮🇳 印度 (India) 02 - Mark
+  - 🇮🇳 印度 (India) 03 - Mark
+  - 🇮🇳 印度 (India) 04 - Mark
+  - 🇮🇳 印度 (India) 05 - Mark
+  - 🇮🇳 印度 (India) 06 - Mark
+  - 🇮🇳 印度 (India) 07 - Mark
 rules:
 - MATCH,PROXIES

@@ -4,70 +4,56 @@ allow-lan: true
 mode: rule
 log-level: info
 proxies:
-- name: 🇸🇬 新加坡 (Singapore) 01 - xiaohe
+- name: 🇸🇬 新加坡 (Singapore) 01 - Mark
+  server: 158.173.142.9
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇸🇬 新加坡 (Singapore) 02 - Mark
+  server: 149.88.106.74
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇸🇬 新加坡 (Singapore) 03 - Mark
+  server: 158.173.142.209
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇸🇬 新加坡 (Singapore) 04 - Mark
   server: 149.88.106.73
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇸🇬 新加坡 (Singapore) 02 - xiaohe
-  server: 149.88.107.47
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇸🇬 新加坡 (Singapore) 03 - xiaohe
+- name: 🇸🇬 新加坡 (Singapore) 05 - Mark
   server: 149.88.107.74
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇸🇬 新加坡 (Singapore) 04 - xiaohe
-  server: 15.235.164.133
-  port: 19999
+- name: 🇸🇬 新加坡 (Singapore) 06 - Mark
+  server: 43.160.158.197
+  port: 18888
   udp: true
   type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇸🇬 新加坡 (Singapore) 05 - xiaohe
-  server: 51.79.228.131
-  port: 19999
+  cipher: chacha20-ietf-poly1305
+  password: 4b6bc6ca5a8dc860
+- name: 🇸🇬 新加坡 (Singapore) 07 - Mark
+  server: 43.160.157.206
+  port: 18888
   udp: true
   type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇸🇬 新加坡 (Singapore) 06 - xiaohe
-  server: 68.183.227.236
-  port: 8080
-  udp: true
-  type: ss
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
-- name: 🇸🇬 新加坡 (Singapore) 07 - xiaohe
-  server: 15.235.182.183
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇸🇬 新加坡 (Singapore) 08 - xiaohe
-  server: 68.183.227.4
-  port: 8080
-  udp: true
-  type: ss
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
-- name: 🇸🇬 新加坡 (Singapore) 09 - xiaohe
-  server: 68.183.235.240
-  port: 8080
-  udp: true
-  type: ss
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
-- name: 🇸🇬 新加坡 (Singapore) 10 - xiaohe
+  cipher: chacha20-ietf-poly1305
+  password: 4b6bc6ca5a8dc860
+- name: 🇸🇬 新加坡 (Singapore) 08 - Mark
   server: 149.88.23.202
   port: 18000
   udp: true
@@ -75,21 +61,30 @@ proxies:
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
-- name: 🇸🇬 新加坡 (Singapore) 11 - xiaohe
-  server: 68.183.235.122
-  port: 8080
-  udp: true
-  type: ss
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
-- name: 🇸🇬 新加坡 (Singapore) 12 - xiaohe
-  server: 149.88.106.74
+- name: 🇸🇬 新加坡 (Singapore) 09 - Mark
+  server: 149.88.107.47
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇸🇬 新加坡 (Singapore) 13 - xiaohe
+- name: 🇸🇬 新加坡 (Singapore) 10 - Mark
+  server: 158.178.239.36
+  port: 63360
+  udp: true
+  type: vmess
+  uuid: 2dbf7b63-01d3-4e4c-b4e8-0aaf44d0afc4
+  alterId: 0
+  cipher: auto
+- name: 🇸🇬 新加坡 (Singapore) 11 - Mark
+  server: 158.178.239.36
+  port: 46236
+  udp: true
+  type: vmess
+  uuid: 056cbc6a-8a51-4d1d-b825-555f4a269f64
+  alterId: 0
+  cipher: auto
+- name: 🇸🇬 新加坡 (Singapore) 12 - Mark
   server: 149.88.23.207
   port: 18000
   udp: true
@@ -97,43 +92,46 @@ proxies:
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
-- name: 🇸🇬 新加坡 (Singapore) 14 - xiaohe
-  server: 207.148.124.12
-  port: 8443
-  udp: true
-  type: vless
-  uuid: bcdb425f-80bc-4ec8-92a5-8edf53639c01
-  tls: true
-  servername: www.bing.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: 🇸🇬 新加坡 (Singapore) 15 - xiaohe
-  server: 140.245.62.225
-  port: 36442
-  udp: true
-  type: vless
-  uuid: 5269e0b4-0dff-4f97-e0c7-83130bacb009
-  flow: xtls-rprx-vision
-  tls: true
-  servername: xjpp.zjlo.top
-  skip-cert-verify: false
-- name: 🇸🇬 新加坡 (Singapore) 16 - xiaohe
-  server: 138.2.73.238
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: f87376e17da040ed04c9665ce8972930
-  sni: 138.2.73.238
-  skip-cert-verify: true
-- name: 🇸🇬 新加坡 (Singapore) 17 - xiaohe
-  server: 128.1.186.73
+- name: 🇸🇬 新加坡 (Singapore) 13 - Mark
+  server: 68.183.227.4
   port: 8080
   udp: true
   type: ss
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
-- name: 🇸🇬 新加坡 (Singapore) 18 - xiaohe
-  server: 15.235.144.92
+- name: 🇸🇬 新加坡 (Singapore) 14 - Mark
+  server: 68.183.235.122
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇸🇬 新加坡 (Singapore) 15 - Mark
+  server: 66.42.62.253
+  port: 443
+  udp: true
+  type: hysteria2
+  password: lcukeQcjj91y5esgo4RzHjczY4Dv4UJy
+  sni: www.cloudflare.com
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DjFbPdJgVUbY3WtH3TgAn6T5Mkxqw6OY
+- name: 🇸🇬 新加坡 (Singapore) 16 - Mark
+  server: 128.199.172.224
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇸🇬 新加坡 (Singapore) 17 - Mark
+  server: 68.183.235.240
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇸🇬 新加坡 (Singapore) 18 - Mark
+  server: 178.83.114.17
   port: 1270
   udp: true
   type: vmess
@@ -143,86 +141,532 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇸🇬 新加坡 (Singapore) 19 - xiaohe
-  server: sg.fasti.win
+- name: 🇸🇬 新加坡 (Singapore) 19 - Mark
+  server: 178.83.114.53
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 20 - Mark
+  server: 178.83.114.24
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 21 - Mark
+  server: 178.83.114.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 22 - Mark
+  server: 178.83.114.35
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 23 - Mark
+  server: 178.83.114.116
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 24 - Mark
+  server: 128.1.186.73
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇸🇬 新加坡 (Singapore) 25 - Mark
+  server: 178.83.114.62
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 26 - Mark
+  server: 178.83.114.87
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 27 - Mark
+  server: 178.83.114.114
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 28 - Mark
+  server: 178.83.114.42
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 29 - Mark
+  server: 178.83.114.98
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 30 - Mark
+  server: 178.83.114.107
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 31 - Mark
+  server: 178.83.114.105
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 32 - Mark
+  server: 68.183.227.236
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇸🇬 新加坡 (Singapore) 33 - Mark
+  server: 158.173.142.208
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 34 - Mark
+  server: 45.135.228.80
+  port: 443
+  udp: true
+  type: trojan
+  password: UX82473651
+  sni: faithful-lemming.otter826.click
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 35 - Mark
+  server: 178.83.114.89
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 36 - Mark
+  server: 178.83.114.71
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 37 - Mark
+  server: 178.83.114.51
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 38 - Mark
+  server: 178.83.114.78
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 39 - Mark
+  server: 66.90.116.78
   port: 443
   udp: true
   type: vless
-  uuid: a16bd0e2-ff2e-4e4c-a955-0c684255a065
+  uuid: 29fa207c-e157-4aac-b0fb-1eda28031788
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: -YTGWg5DjsLDyaDfr1D83kiUK22LVcrK3yC53lqqigs
-    short-id: feedbacc
-  servername: sg.fasti.win
+    public-key: 2dvgcrQcd_fUuwvazFFZDi-MfTApR90cxoWlNooJl3I
+    short-id: e148f71a25c7f167
+  servername: www.apple.com
   client-fingerprint: chrome
-- name: 🇸🇬 新加坡 (Singapore) 20 - xiaohe
-  server: 15.235.184.127
+- name: 🇸🇬 新加坡 (Singapore) 40 - Mark
+  server: 178.83.114.69
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 41 - Mark
+  server: 178.83.114.15
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 42 - Mark
+  server: 178.83.114.60
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 43 - Mark
+  server: 66.90.116.144
   port: 443
   udp: true
-  type: trojan
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  sni: exploredigitaljobplatformandfindonlinework.com
-  skip-cert-verify: false
-- name: 🇸🇬 新加坡 (Singapore) 21 - xiaohe
-  server: 173.234.15.84
-  port: 48994
-  udp: true
-  type: trojan
-  password: Z5lvhmLqSc
-  sni: m.microsoft.com
+  type: hysteria2
+  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
+  sni: app.streamru30.net
   skip-cert-verify: true
+- name: 🇸🇬 新加坡 (Singapore) 44 - Mark
+  server: 178.83.114.96
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 45 - Mark
+  server: 178.83.114.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 46 - Mark
+  server: 138.2.73.238
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: f87376e17da040ed04c9665ce8972930
+  sni: 138.2.73.238,sg
+  skip-cert-verify: true
+- name: 🇸🇬 新加坡 (Singapore) 47 - Mark
+  server: 178.83.114.26
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 48 - Mark
+  server: 178.83.114.44
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 49 - Mark
+  server: 178.83.114.33
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 50 - Mark
+  server: 178.83.114.80
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 51 - Mark
+  server: 163.128.99.186
+  port: 443
+  udp: true
+  type: vless
+  uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00
+    short-id: 52cec7b7cc6880ad
+  servername: www.apple.com
+  client-fingerprint: safari
+- name: 🇸🇬 新加坡 (Singapore) 52 - Mark
+  server: zaobasg.890718.xyz
+  port: 16435
+  udp: true
+  type: hysteria2
+  password: dca14e9f-0501-4b65-b740-b801c09fd80c
+  sni: zaobasg.890718.xyz
+  skip-cert-verify: true
+- name: 🇸🇬 新加坡 (Singapore) 53 - Mark
+  server: 8.222.172.146
+  port: 54327
+  udp: true
+  type: vmess
+  uuid: 8a3d03bc-9b35-43b4-d901-c8531f2bbc6d
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /pages
+    headers:
+      Host: 8.222.172.146
+- name: 🇸🇬 新加坡 (Singapore) 54 - Mark
+  server: 43.163.97.118
+  port: 8443
+  udp: true
+  type: vless
+  uuid: e64815c8-fb92-47aa-874c-fe34fa750ae7
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: TjScdXaEGNH7Y3-NCilenjTq2anyOMS6DNELoBGQRjc
+    short-id: 0123456789abcdef
+  servername: www.apple.com
+  client-fingerprint: chrome
+- name: 🇸🇬 新加坡 (Singapore) 55 - Mark
+  server: 195.133.135.238
+  port: 10086
+  udp: true
+  type: vmess
+  uuid: b831381d-6324-4d53-ad4f-8cda48b30811
+  alterId: 0
+  cipher: auto
+- name: 🇸🇬 新加坡 (Singapore) 56 - Mark
+  server: 149.88.106.72
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
-  - 🇸🇬 新加坡 (Singapore) 01 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 02 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 03 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 04 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 05 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 06 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 07 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 08 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 09 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 10 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 11 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 12 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 13 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 14 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 15 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 16 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 17 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 18 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 19 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 20 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 21 - xiaohe
+  - 🇸🇬 新加坡 (Singapore) 01 - Mark
+  - 🇸🇬 新加坡 (Singapore) 02 - Mark
+  - 🇸🇬 新加坡 (Singapore) 03 - Mark
+  - 🇸🇬 新加坡 (Singapore) 04 - Mark
+  - 🇸🇬 新加坡 (Singapore) 05 - Mark
+  - 🇸🇬 新加坡 (Singapore) 06 - Mark
+  - 🇸🇬 新加坡 (Singapore) 07 - Mark
+  - 🇸🇬 新加坡 (Singapore) 08 - Mark
+  - 🇸🇬 新加坡 (Singapore) 09 - Mark
+  - 🇸🇬 新加坡 (Singapore) 10 - Mark
+  - 🇸🇬 新加坡 (Singapore) 11 - Mark
+  - 🇸🇬 新加坡 (Singapore) 12 - Mark
+  - 🇸🇬 新加坡 (Singapore) 13 - Mark
+  - 🇸🇬 新加坡 (Singapore) 14 - Mark
+  - 🇸🇬 新加坡 (Singapore) 15 - Mark
+  - 🇸🇬 新加坡 (Singapore) 16 - Mark
+  - 🇸🇬 新加坡 (Singapore) 17 - Mark
+  - 🇸🇬 新加坡 (Singapore) 18 - Mark
+  - 🇸🇬 新加坡 (Singapore) 19 - Mark
+  - 🇸🇬 新加坡 (Singapore) 20 - Mark
+  - 🇸🇬 新加坡 (Singapore) 21 - Mark
+  - 🇸🇬 新加坡 (Singapore) 22 - Mark
+  - 🇸🇬 新加坡 (Singapore) 23 - Mark
+  - 🇸🇬 新加坡 (Singapore) 24 - Mark
+  - 🇸🇬 新加坡 (Singapore) 25 - Mark
+  - 🇸🇬 新加坡 (Singapore) 26 - Mark
+  - 🇸🇬 新加坡 (Singapore) 27 - Mark
+  - 🇸🇬 新加坡 (Singapore) 28 - Mark
+  - 🇸🇬 新加坡 (Singapore) 29 - Mark
+  - 🇸🇬 新加坡 (Singapore) 30 - Mark
+  - 🇸🇬 新加坡 (Singapore) 31 - Mark
+  - 🇸🇬 新加坡 (Singapore) 32 - Mark
+  - 🇸🇬 新加坡 (Singapore) 33 - Mark
+  - 🇸🇬 新加坡 (Singapore) 34 - Mark
+  - 🇸🇬 新加坡 (Singapore) 35 - Mark
+  - 🇸🇬 新加坡 (Singapore) 36 - Mark
+  - 🇸🇬 新加坡 (Singapore) 37 - Mark
+  - 🇸🇬 新加坡 (Singapore) 38 - Mark
+  - 🇸🇬 新加坡 (Singapore) 39 - Mark
+  - 🇸🇬 新加坡 (Singapore) 40 - Mark
+  - 🇸🇬 新加坡 (Singapore) 41 - Mark
+  - 🇸🇬 新加坡 (Singapore) 42 - Mark
+  - 🇸🇬 新加坡 (Singapore) 43 - Mark
+  - 🇸🇬 新加坡 (Singapore) 44 - Mark
+  - 🇸🇬 新加坡 (Singapore) 45 - Mark
+  - 🇸🇬 新加坡 (Singapore) 46 - Mark
+  - 🇸🇬 新加坡 (Singapore) 47 - Mark
+  - 🇸🇬 新加坡 (Singapore) 48 - Mark
+  - 🇸🇬 新加坡 (Singapore) 49 - Mark
+  - 🇸🇬 新加坡 (Singapore) 50 - Mark
+  - 🇸🇬 新加坡 (Singapore) 51 - Mark
+  - 🇸🇬 新加坡 (Singapore) 52 - Mark
+  - 🇸🇬 新加坡 (Singapore) 53 - Mark
+  - 🇸🇬 新加坡 (Singapore) 54 - Mark
+  - 🇸🇬 新加坡 (Singapore) 55 - Mark
+  - 🇸🇬 新加坡 (Singapore) 56 - Mark
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   proxies:
-  - 🇸🇬 新加坡 (Singapore) 01 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 02 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 03 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 04 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 05 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 06 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 07 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 08 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 09 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 10 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 11 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 12 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 13 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 14 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 15 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 16 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 17 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 18 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 19 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 20 - xiaohe
-  - 🇸🇬 新加坡 (Singapore) 21 - xiaohe
+  - 🇸🇬 新加坡 (Singapore) 01 - Mark
+  - 🇸🇬 新加坡 (Singapore) 02 - Mark
+  - 🇸🇬 新加坡 (Singapore) 03 - Mark
+  - 🇸🇬 新加坡 (Singapore) 04 - Mark
+  - 🇸🇬 新加坡 (Singapore) 05 - Mark
+  - 🇸🇬 新加坡 (Singapore) 06 - Mark
+  - 🇸🇬 新加坡 (Singapore) 07 - Mark
+  - 🇸🇬 新加坡 (Singapore) 08 - Mark
+  - 🇸🇬 新加坡 (Singapore) 09 - Mark
+  - 🇸🇬 新加坡 (Singapore) 10 - Mark
+  - 🇸🇬 新加坡 (Singapore) 11 - Mark
+  - 🇸🇬 新加坡 (Singapore) 12 - Mark
+  - 🇸🇬 新加坡 (Singapore) 13 - Mark
+  - 🇸🇬 新加坡 (Singapore) 14 - Mark
+  - 🇸🇬 新加坡 (Singapore) 15 - Mark
+  - 🇸🇬 新加坡 (Singapore) 16 - Mark
+  - 🇸🇬 新加坡 (Singapore) 17 - Mark
+  - 🇸🇬 新加坡 (Singapore) 18 - Mark
+  - 🇸🇬 新加坡 (Singapore) 19 - Mark
+  - 🇸🇬 新加坡 (Singapore) 20 - Mark
+  - 🇸🇬 新加坡 (Singapore) 21 - Mark
+  - 🇸🇬 新加坡 (Singapore) 22 - Mark
+  - 🇸🇬 新加坡 (Singapore) 23 - Mark
+  - 🇸🇬 新加坡 (Singapore) 24 - Mark
+  - 🇸🇬 新加坡 (Singapore) 25 - Mark
+  - 🇸🇬 新加坡 (Singapore) 26 - Mark
+  - 🇸🇬 新加坡 (Singapore) 27 - Mark
+  - 🇸🇬 新加坡 (Singapore) 28 - Mark
+  - 🇸🇬 新加坡 (Singapore) 29 - Mark
+  - 🇸🇬 新加坡 (Singapore) 30 - Mark
+  - 🇸🇬 新加坡 (Singapore) 31 - Mark
+  - 🇸🇬 新加坡 (Singapore) 32 - Mark
+  - 🇸🇬 新加坡 (Singapore) 33 - Mark
+  - 🇸🇬 新加坡 (Singapore) 34 - Mark
+  - 🇸🇬 新加坡 (Singapore) 35 - Mark
+  - 🇸🇬 新加坡 (Singapore) 36 - Mark
+  - 🇸🇬 新加坡 (Singapore) 37 - Mark
+  - 🇸🇬 新加坡 (Singapore) 38 - Mark
+  - 🇸🇬 新加坡 (Singapore) 39 - Mark
+  - 🇸🇬 新加坡 (Singapore) 40 - Mark
+  - 🇸🇬 新加坡 (Singapore) 41 - Mark
+  - 🇸🇬 新加坡 (Singapore) 42 - Mark
+  - 🇸🇬 新加坡 (Singapore) 43 - Mark
+  - 🇸🇬 新加坡 (Singapore) 44 - Mark
+  - 🇸🇬 新加坡 (Singapore) 45 - Mark
+  - 🇸🇬 新加坡 (Singapore) 46 - Mark
+  - 🇸🇬 新加坡 (Singapore) 47 - Mark
+  - 🇸🇬 新加坡 (Singapore) 48 - Mark
+  - 🇸🇬 新加坡 (Singapore) 49 - Mark
+  - 🇸🇬 新加坡 (Singapore) 50 - Mark
+  - 🇸🇬 新加坡 (Singapore) 51 - Mark
+  - 🇸🇬 新加坡 (Singapore) 52 - Mark
+  - 🇸🇬 新加坡 (Singapore) 53 - Mark
+  - 🇸🇬 新加坡 (Singapore) 54 - Mark
+  - 🇸🇬 新加坡 (Singapore) 55 - Mark
+  - 🇸🇬 新加坡 (Singapore) 56 - Mark
 rules:
 - MATCH,PROXIES

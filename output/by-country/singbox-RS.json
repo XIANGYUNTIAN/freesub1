@@ -4,23 +4,16 @@
   },
   "outbounds": [
     {
-      "type": "trojan",
-      "tag": "🇷🇸 塞尔维亚 (Serbia) 01 - xiaohe",
-      "server": "38.180.101.235",
-      "server_port": 5443,
-      "password": "X00HagvwL8gQXNDAnsxsN8dv1_VdneEo",
+      "type": "vmess",
+      "tag": "🇷🇸 塞尔维亚 (Serbia) 01 - Mark",
+      "server": "87.86.210.15",
+      "server_port": 11371,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
       "tls": {
         "enabled": true,
-        "server_name": "rs.nebulaguard.org",
-        "insecure": false,
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ],
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
+        "server_name": "xmfhlpy.com",
+        "insecure": false
       }
     },
     {
@@ -28,14 +21,14 @@
       "tag": "select",
       "outbounds": [
         "auto",
-        "🇷🇸 塞尔维亚 (Serbia) 01 - xiaohe"
+        "🇷🇸 塞尔维亚 (Serbia) 01 - Mark"
       ]
     },
     {
       "type": "urltest",
       "tag": "auto",
       "outbounds": [
-        "🇷🇸 塞尔维亚 (Serbia) 01 - xiaohe"
+        "🇷🇸 塞尔维亚 (Serbia) 01 - Mark"
       ],
       "url": "https://www.gstatic.com/generate_204"
     },
