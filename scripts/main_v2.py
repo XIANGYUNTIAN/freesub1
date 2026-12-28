@@ -38,7 +38,7 @@ import ipaddress
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, as_completed, wait
 
 try:
     import requests
@@ -1403,6 +1403,8 @@ def chain_retest(test_results: list) -> list:
             print(f"[!] 链式复测: ip-api 批量失败 ({e}), 跳过链式复测")
             return test_results
 
+    prewarm_rdns(r.get("exit_ip") for r in test_results
+                 if r.get("alive") and not r.get("is_stalled"))
     res_candidates = {}
     for r in test_results:
         if not (r.get("alive") and not r.get("is_stalled")):
@@ -1568,16 +1570,49 @@ def offline_ip_lookup(ip: str, country_reader, asn_reader) -> tuple:
     return country, asn, org
 
 
-def get_rdns(ip: str) -> str:
-    old = socket.getdefaulttimeout()
+_RDNS_CACHE = {}
+RDNS_PREWARM_WORKERS = 64
+RDNS_PREWARM_BUDGET = 120           # 并行预热 rDNS 总预算 (s); 超时未返回的 IP 记为空 (不再串行阻塞)
+
+
+def _rdns_raw(ip: str) -> str:
     try:
-        socket.setdefaulttimeout(2.0)
         host, _, _ = socket.gethostbyaddr(ip)
         return host.lower()
     except Exception:
         return ""
+
+
+def get_rdns(ip: str) -> str:
+    if ip in _RDNS_CACHE:
+        return _RDNS_CACHE[ip]
+    old = socket.getdefaulttimeout()
+    try:
+        socket.setdefaulttimeout(2.0)
+        host = _rdns_raw(ip)
     finally:
         socket.setdefaulttimeout(old)
+    _RDNS_CACHE[ip] = host
+    return host
+
+
+def prewarm_rdns(ips) -> None:
+    """并行预热 rDNS 缓存。2026-12-28: ip-api 不可用时 classify_network_type 对近万节点
+    逐个串行 gethostbyaddr (runner 上每个可达数秒), 是 job 50 分钟超时的第二元凶。"""
+    todo = list({ip for ip in ips if ip and ip not in _RDNS_CACHE})
+    if not todo:
+        return
+    t0 = time.time()
+    ex = ThreadPoolExecutor(max_workers=RDNS_PREWARM_WORKERS)
+    futs = {ex.submit(_rdns_raw, ip): ip for ip in todo}
+    done, not_done = wait(futs, timeout=RDNS_PREWARM_BUDGET)
+    for f in done:
+        _RDNS_CACHE[futs[f]] = f.result()
+    for f in not_done:
+        _RDNS_CACHE.setdefault(futs[f], "")
+    ex.shutdown(wait=False, cancel_futures=True)
+    hit = sum(1 for f in done if f.result())
+    print(f"[+] rDNS 并行预热: {len(todo)} IP, 有记录 {hit}, 超时 {len(not_done)}, 用时 {time.time() - t0:.0f}s")
 
 
 def classify_network_type(ip: str, country: str, asn, org: str, ip_api_rec: dict = None) -> tuple:
@@ -2029,6 +2064,7 @@ def classify_and_export(test_results: list):
     except Exception as e:
         print(f"[!] MaxMind 数据库打开失败: {e}")
 
+    prewarm_rdns(all_exit_ips)
     nodes = []
     geo_src_stats = {"probe-online": 0, "geolite2": 0}
     for r in test_results:
