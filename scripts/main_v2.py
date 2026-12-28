@@ -1476,33 +1476,76 @@ def chain_retest(test_results: list) -> list:
 # 阶段 C: 出口 IP 批量情报 (ip-api.com 免费 batch) + 离线兜底
 # ═══════════════════════════════════════════N═══════════════════════
 
+# ip-api 熔断/预算 (2026-12-28: GitHub runner → ip-api 网络路径故障, 26 批全 0 IP 每批 ~6 分钟耗尽 50 分钟 job)
+IP_API_CONNECT_TIMEOUT = 5          # 连接超时 (s)
+IP_API_READ_TIMEOUT = 8             # 读超时 (s)
+IP_API_ATTEMPTS = 2                 # 每批最多 2 次 (1 次重试)
+IP_API_ZERO_BATCH_LIMIT = 2         # 连续 N 批 0 结果 → 熔断, 余下走 GeoLite2 离线
+IP_API_TIME_BUDGET = 300            # 全部 ip-api 调用总预算 (s), 超出 → 熔断
+_IP_API_STATE = {"dead": False, "reason": "", "spent": 0.0, "cache": {}}
+
+
 def ip_api_batch_lookup(ip_list: list) -> dict:
-    """ip-api.com batch (免费 HTTP, ≤100/req, 15 req/min → 1500 IP/min)"""
-    info = {}
+    """ip-api.com batch (免费 HTTP, ≤100/req, 15 req/min → 1500 IP/min)
+    带熔断: 首批/连续 IP_API_ZERO_BATCH_LIMIT 批 0 结果、或累计耗时超 IP_API_TIME_BUDGET
+    即放弃 ip-api, 未查到的 IP 由调用方走 GeoLite2 离线兜底。结果跨调用缓存。"""
+    st = _IP_API_STATE
+    cache = st["cache"]
+    info = {ip: cache[ip] for ip in ip_list if ip in cache}
+    todo = [ip for ip in ip_list if ip not in cache]
+    if st["dead"]:
+        print(f"[!] ip-api 已熔断 ({st['reason']}), {len(todo)} IP 直接走 GeoLite2 离线")
+        return info
+    if not todo:
+        return info
     session = requests.Session()
     session.trust_env = True  # 直连即可; ip-api.com 免费层全球可达 (CI 无代理/本地走系统代理均可)
-    total_batches = (len(ip_list) + IP_API_BATCH_SIZE - 1) // IP_API_BATCH_SIZE
-    for bi, i in enumerate(range(0, len(ip_list), IP_API_BATCH_SIZE), 1):
-        chunk = ip_list[i:i + IP_API_BATCH_SIZE]
+    total_batches = (len(todo) + IP_API_BATCH_SIZE - 1) // IP_API_BATCH_SIZE
+    zero_streak = 0
+    t_start = time.time()
+    spent_before = st["spent"]
+    for bi, i in enumerate(range(0, len(todo), IP_API_BATCH_SIZE), 1):
+        if spent_before + (time.time() - t_start) > IP_API_TIME_BUDGET:
+            st["dead"], st["reason"] = True, f"超出总预算 {IP_API_TIME_BUDGET}s"
+            print(f"[!] ip-api 熔断: {st['reason']} (批 {bi}/{total_batches}), 余下走 GeoLite2 离线")
+            break
+        chunk = todo[i:i + IP_API_BATCH_SIZE]
         payload = [{"query": ip} for ip in chunk]
-        for attempt in range(3):
+        got = 0
+        last_err = ""
+        for attempt in range(IP_API_ATTEMPTS):
             try:
-                r = session.post(IP_API_BATCH_URL, json=payload, timeout=20)
+                r = session.post(IP_API_BATCH_URL, json=payload,
+                                 timeout=(IP_API_CONNECT_TIMEOUT, IP_API_READ_TIMEOUT))
                 if r.status_code == 200:
                     for rec in r.json():
                         q = rec.get("query")
                         if q:
                             info[q] = rec
+                            cache[q] = rec
+                            got += 1
                     break
-                elif r.status_code == 429:
-                    time.sleep(4 + attempt * 3)
-                else:
-                    time.sleep(2)
-            except Exception:
-                time.sleep(2)
+                last_err = f"HTTP {r.status_code}"
+                time.sleep(4 if r.status_code == 429 else 1)
+            except Exception as e:
+                last_err = type(e).__name__
+                time.sleep(1)
+        if got == 0:
+            zero_streak += 1
+            print(f"[!] ip-api 批 {bi}/{total_batches} 0 结果 ({last_err})")
+            if zero_streak >= IP_API_ZERO_BATCH_LIMIT or total_batches == 1:
+                st["dead"], st["reason"] = True, f"连续 {zero_streak} 批 0 结果 ({last_err})"
+                print(f"[!] ip-api 熔断: {st['reason']}, 余下 IP 走 GeoLite2 离线")
+                break
+        else:
+            zero_streak = 0
         if total_batches >= 3 and (bi % 5 == 0 or bi == total_batches):
             print(f"[*] ip-api 进度: 批 {bi}/{total_batches} ({len(info)} IP 已查)")
-        time.sleep(IP_API_BATCH_RPS_INTERVAL)
+        if bi < total_batches:
+            time.sleep(IP_API_BATCH_RPS_INTERVAL)
+    st["spent"] = spent_before + (time.time() - t_start)
+    src = "ip-api" if not st["dead"] else "ip-api(部分)+GeoLite2"
+    print(f"[+] 出口情报来源: {src} | ip-api 命中 {len(info)}/{len(ip_list)} | 累计耗时 {st['spent']:.0f}s")
     return info
 
 
@@ -1987,6 +2030,7 @@ def classify_and_export(test_results: list):
         print(f"[!] MaxMind 数据库打开失败: {e}")
 
     nodes = []
+    geo_src_stats = {"probe-online": 0, "geolite2": 0}
     for r in test_results:
         exit_ip = r["exit_ip"]
         online_country = r.get("exit_country_online")
@@ -1999,8 +2043,12 @@ def classify_and_export(test_results: list):
             asn = int(m.group(1)) if m else None
 
         # 在线情报缺失 → 离线 mmdb 兜底
+        if country:
+            geo_src_stats["probe-online"] += 1
         if country_reader and (not country or not asn):
             off_c, off_asn, off_org = offline_ip_lookup(exit_ip, country_reader, asn_reader)
+            if not country and off_c:
+                geo_src_stats["geolite2"] += 1
             country = country or off_c
             asn = asn or off_asn
             org = org or off_org
@@ -2125,6 +2173,7 @@ def classify_and_export(test_results: list):
         cur = best_by_key.get(key)
         if not cur or n["latency_ms"] < cur["latency_ms"]:
             best_by_key[key] = n
+    print(f"[+] 国家来源统计: 测活在线 {geo_src_stats['probe-online']} | GeoLite2 兜底 {geo_src_stats['geolite2']} | ip-api 情报 {len(ip_api_info)} IP{' (已熔断: ' + _IP_API_STATE['reason'] + ')' if _IP_API_STATE['dead'] else ''}")
     unique_nodes = list(best_by_key.values())
     dup_dropped = len(safe_nodes) - len(unique_nodes)
     print(f"[*] 去重: {len(safe_nodes)} → {len(unique_nodes)} (剔除重复 {dup_dropped})")
