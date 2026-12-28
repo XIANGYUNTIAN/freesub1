@@ -5,7 +5,7 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇻🇳 越南 (Vietnam) 01 (家宽) - Mark
-  server: 123.31.38.177
+  server: 171.244.33.127
   port: 19999
   udp: true
   type: ss
